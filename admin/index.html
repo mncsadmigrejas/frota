@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frota Admin</title>
+<meta name="apple-mobile-web-app-title" content="Frota Admin">
+<meta name="application-name" content="Frota Admin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+html,body{margin:0;padding:0;height:100%;background:#f2f2f2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#111}
+.standalone,.standalone body{background:#000}
+#frame{position:fixed;top:0;left:0;width:100%;height:100%;border:0;background:#fff}
+.wrap{max-width:440px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+.ico{width:112px;height:112px;border-radius:25px;box-shadow:0 6px 18px rgba(0,0,0,.25);display:block;margin:6px auto 14px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:#555;margin:0 0 22px;font-size:15px}
+.card{background:#fff;border-radius:16px;padding:18px 18px 8px;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 12px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding-left:38px;margin:0 0 14px;font-size:15px;line-height:1.4}
+ol li:before{content:counter(s);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;background:#111;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.k{display:inline-flex;align-items:center;justify-content:center;width:26px;height:24px;border:1px solid #bbb;border-radius:6px;background:#f6f6f6;vertical-align:-6px;color:#0a7aff;font-weight:700}
+.btn{display:block;background:#111;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px;border-radius:12px;margin-top:6px}
+.note{font-size:13px;color:#666;margin-top:14px}
+.and{display:none}.is-android .ios{display:none}.is-android .and{display:block}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbzQSMGgYBIcuMF8zRLiktveQq7Z7O09wcPAt_rTeeVb18BKzYgmDc9DFzOJmxJZjikR6A/exec?p=admin';
+  var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var root = document.getElementById('root');
+  if (standalone) {
+    document.documentElement.className += ' standalone';
+    root.innerHTML = '<iframe id="frame" src="' + APP + '" allow="camera; microphone; clipboard-write; fullscreen"></iframe>';
+    return;
+  }
+  if (/Android/i.test(navigator.userAgent)) document.documentElement.className += ' is-android';
+  var share = '<span class="k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span>';
+  root.innerHTML =
+    '<div class="wrap">' +
+    '<img class="ico" src="apple-touch-icon.png" alt="Frota Admin">' +
+    '<h1>Frota Admin</h1><p class="sub">Painel do administrador da frota</p>' +
+    '<div class="card ios"><h2>Coloque o ícone na tela do iPhone</h2><ol>' +
+    '<li>Esta página precisa estar aberta no <b>Safari</b>.</li>' +
+    '<li>Toque em ' + share + ' <b>Compartilhar</b>, na barra de baixo.</li>' +
+    '<li>Role e toque em <b>Adicionar à Tela de Início</b>.</li>' +
+    '<li>Toque em <b>Adicionar</b>. Abra sempre pelo ícone <b>Frota Admin</b>.</li>' +
+    '</ol></div>' +
+    '<div class="card and"><h2>Coloque o ícone na tela do Android</h2><ol>' +
+    '<li>Esta página precisa estar aberta no <b>Chrome</b>.</li>' +
+    '<li>Toque em <span class="k">⋮</span> no canto superior direito.</li>' +
+    '<li>Toque em <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).</li>' +
+    '<li>Confirme. Abra sempre pelo ícone <b>Frota Admin</b>.</li>' +
+    '</ol></div>' +
+    '<a class="btn" href="' + APP + '">Abrir o app agora</a>' +
+    '<p class="note">Pelo ícone, o app abre em tela cheia, sem a barra do navegador.</p>' +
+    '</div>';
+})();
+</script>
+</body>
+</html>
